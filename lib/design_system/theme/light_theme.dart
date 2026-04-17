@@ -10,40 +10,17 @@ import 'package:flutter/services.dart';
 /// Light theme configuration
 class AppLightTheme {
   static ThemeData get theme {
-    final colorScheme = const ColorScheme.light(
-      primary: AppColors.primaryLight,
-      onPrimary: AppColors.onPrimaryLight,
-      primaryContainer: AppColors.primaryContainerLight,
-      onPrimaryContainer: AppColors.onBackgroundLight,
-      secondary: AppColors.secondaryLight,
-      onSecondary: AppColors.onSecondaryLight,
-      secondaryContainer: AppColors.secondaryContainerLight,
-      onSecondaryContainer: AppColors.onBackgroundLight,
-      tertiary: AppColors.tertiaryLight,
-      onTertiary: AppColors.onPrimaryLight,
-      tertiaryContainer: AppColors.tertiaryContainerLight,
-      onTertiaryContainer: AppColors.onBackgroundLight,
-      error: AppColors.errorLight,
-      onError: AppColors.onErrorLight,
-      errorContainer: AppColors.errorContainerLight,
-      onErrorContainer: AppColors.onBackgroundLight,
-      surface: AppColors.surfaceLight,
-      onSurface: AppColors.onSurfaceLight,
-      surfaceContainerHighest: AppColors.surfaceVariantLight,
-      onSurfaceVariant: AppColors.onSurfaceLight,
-      outline: AppColors.outlineLight,
-      outlineVariant: AppColors.outlineVariantLight,
-      shadow: AppColors.shadowLight,
-      scrim: AppColors.scrimLight,
-      inverseSurface: AppColors.inverseSurfaceLight,
-      onInverseSurface: AppColors.onBackgroundDark,
-      inversePrimary: AppColors.inversePrimaryLight,
-    );
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: AppColors.seed,
+      brightness: Brightness.light,
+    ).copyWith(primary: AppColors.seed, onPrimary: Colors.black);
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
       brightness: Brightness.light,
+      scaffoldBackgroundColor: AppColors.scaffoldLight,
+      fontFamily: AppTypography.primaryFontFamily,
       textTheme: AppTypography.createTextTheme(),
 
       // Extensions
@@ -79,10 +56,10 @@ class AppLightTheme {
       // Elevated button theme
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          elevation: 2,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.button),
-          ),
+          backgroundColor: colorScheme.primary,
+          foregroundColor: colorScheme.onPrimary,
+          splashFactory: InkRipple.splashFactory,
+          elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           textStyle: AppTypography.button,
         ),

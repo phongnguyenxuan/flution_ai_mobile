@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flution_ai/gen/fonts.gen.dart';
 
 /// Design token: Typography styles for the application
 /// Following Material 3 typography system
@@ -6,8 +7,8 @@ class AppTypography {
   AppTypography._();
 
   // Font families
-  static const String primaryFontFamily = 'Roboto';
-  static const String secondaryFontFamily = 'Roboto';
+  static const String primaryFontFamily = FontFamily.poppins;
+  static const String secondaryFontFamily = FontFamily.poppins;
 
   // Display styles (largest text)
   static const TextStyle displayLarge = TextStyle(

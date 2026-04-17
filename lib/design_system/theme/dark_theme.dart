@@ -11,40 +11,17 @@ import 'package:flutter/services.dart';
 /// Dark theme configuration
 class AppDarkTheme {
   static ThemeData get theme {
-    final colorScheme = const ColorScheme.dark(
-      primary: AppColors.primaryDark,
-      onPrimary: AppColors.onPrimaryDark,
-      primaryContainer: AppColors.primaryContainerDark,
-      onPrimaryContainer: AppColors.onBackgroundDark,
-      secondary: AppColors.secondaryDark,
-      onSecondary: AppColors.onSecondaryDark,
-      secondaryContainer: AppColors.secondaryContainerDark,
-      onSecondaryContainer: AppColors.onBackgroundDark,
-      tertiary: AppColors.tertiaryDark,
-      onTertiary: AppColors.onPrimaryDark,
-      tertiaryContainer: AppColors.tertiaryContainerDark,
-      onTertiaryContainer: AppColors.onBackgroundDark,
-      error: AppColors.errorDark,
-      onError: AppColors.onErrorDark,
-      errorContainer: AppColors.errorContainerDark,
-      onErrorContainer: AppColors.onBackgroundDark,
-      surface: AppColors.surfaceDark,
-      onSurface: AppColors.onSurfaceDark,
-      surfaceContainerHighest: AppColors.surfaceVariantDark,
-      onSurfaceVariant: AppColors.onSurfaceDark,
-      outline: AppColors.outlineDark,
-      outlineVariant: AppColors.outlineVariantDark,
-      shadow: AppColors.shadowDark,
-      scrim: AppColors.scrimDark,
-      inverseSurface: AppColors.inverseSurfaceDark,
-      onInverseSurface: AppColors.onBackgroundLight,
-      inversePrimary: AppColors.inversePrimaryDark,
-    );
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: AppColors.seed,
+      brightness: Brightness.dark,
+    ).copyWith(primary: AppColors.seed, onPrimary: Colors.black);
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
       brightness: Brightness.dark,
+      scaffoldBackgroundColor: AppColors.scaffoldDark,
+      fontFamily: AppTypography.primaryFontFamily,
       textTheme: AppTypography.createTextTheme(),
 
       // Extensions
@@ -81,6 +58,8 @@ class AppDarkTheme {
       // Elevated button theme
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
+          backgroundColor: colorScheme.primaryContainer,
+          foregroundColor: colorScheme.onPrimaryContainer,
           elevation: 2,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadius.button),

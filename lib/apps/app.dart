@@ -1,5 +1,7 @@
 import 'package:flution_ai/apps/routes/app_router.dart';
 import 'package:flution_ai/core/config/base_config.dart';
+import 'package:flution_ai/design_system/theme/dark_theme.dart';
+import 'package:flution_ai/design_system/theme/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -61,6 +63,8 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       routerConfig: _router,
+      theme: AppLightTheme.theme,
+      darkTheme: AppDarkTheme.theme,
     );
   }
 }

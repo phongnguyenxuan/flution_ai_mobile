@@ -1,0 +1,199 @@
+{
+    "version": "2.0.0",
+    "windows": {
+        "options": {
+            "shell": {
+                "executable": "C:\\Program Files\\Git\\usr\\bin\\bash.exe",
+                "args": [
+                    "-lc"
+                ]
+            }
+        }
+    },
+    "tasks": [
+        {
+            "label": "Make: Help",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "help"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Make: Install",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "install"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Make: Get",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "get"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Make: Clean",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "clean"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Make: Generate",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "gen"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Make: Watch",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "watch"
+            ],
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Make: Test",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "test"
+            ],
+            "group": "test",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Make: Coverage",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "coverage"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Make: Lint",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "lint"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Make: Format",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "format"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Make: Run",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "run",
+                "${input:flavor}"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Make: Create Feature",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "feature",
+                "${input:featureName}"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "flavor",
+            "type": "pickString",
+            "description": "Choose a flavor to run",
+            "options": [
+                "dev",
+                "stag",
+                "prod"
+            ],
+            "default": "dev"
+        },
+        {
+            "id": "featureName",
+            "type": "promptString",
+            "description": "Enter feature name without the feature_ prefix",
+            "default": "auth"
+        }
+    ]
+}

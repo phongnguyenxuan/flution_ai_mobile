@@ -5,10 +5,13 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  // Primary colors - Minimalistic Black/Gray
-  static const Color primaryLight = Color(0xFF000000); // Pure Black
-  static const Color primaryDark = Color(0xFFFFFFFF); // Pure White
-  static const Color primaryContainerLight = Color(0xFFF5F5F5); // Light Gray
+  // Brand seed color used to generate Material 3 color schemes.
+  static const Color seed = Color(0xFFD8EB61);
+
+  // Primary colors
+  static const Color primaryLight = seed;
+  static const Color primaryDark = seed;
+  static const Color primaryContainerLight = Color(0xFFFFFFFF); // Light Gray
   static const Color primaryContainerDark = Color(0xFF2A2A2A); // Dark Gray
 
   // Secondary colors - Subtle Gray
@@ -131,6 +134,10 @@ class AppColors {
   static const Color authButtonDark = primaryDark;
   static const Color authBackgroundLight = backgroundLight;
   static const Color authBackgroundDark = backgroundDark;
+
+  // Scaffold background
+  static const Color scaffoldLight = Color(0xFFF2F5F8);
+  static const Color scaffoldDark = Color(0xFF0F0F0F);
 
   // Card colors
   static const Color cardLight = Color(0xFFFFFFFF);

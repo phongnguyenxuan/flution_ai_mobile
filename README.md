@@ -1,3 +1,32 @@
+## Bash autocomplete for make
+
+If you use the Bash terminal in VS Code, you can enable autocomplete for this project's `make` commands.
+
+Run this in the project root:
+
+```bash
+source scripts/make-completion.bash
+```
+
+After that, typing `make ` and pressing `Tab` will suggest available targets such as `install`, `get`, `feature`, `run`.
+
+It also supports:
+
+```bash
+make run <Tab>
+```
+
+which will suggest:
+
+```bash
+dev prod stag
+```
+
+To load it automatically every time you open Bash in this project, add this line to your Bash profile:
+
+```bash
+source /e/Flutter/flution_ai/scripts/make-completion.bash
+```
 # 🚀 Flutter BLoC Clean Architecture Base
 
 A production-ready Flutter project template following **Clean Architecture** with **BLoC** state management.

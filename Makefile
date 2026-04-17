@@ -9,6 +9,7 @@ help:
 	@echo "  make test         - Run all tests"
 	@echo "  make coverage     - Run tests with coverage"
 	@echo "  make lint         - Run dart analyze"
+	@echo "  make feature <name> - Create clean BLoC feature folder"
 
 
 install:
@@ -51,6 +52,24 @@ run:
 	else \
 		FLAVOR=$(word 2,$(MAKECMDGOALS)); \
 		fvm flutter run --flavor $$FLAVOR -t lib/apps/main_$$FLAVOR.dart; \
+	fi
+
+feature:
+	@if [ -z "$(word 2,$(MAKECMDGOALS))" ]; then \
+		echo "Usage: make feature <ten_tinh_nang>"; \
+		exit 1; \
+	else \
+		FEATURE_NAME=$(word 2,$(MAKECMDGOALS)); \
+		FEATURE_DIR=lib/features/feature_$$FEATURE_NAME; \
+		mkdir -p $$FEATURE_DIR/data/datasources; \
+		mkdir -p $$FEATURE_DIR/data/models; \
+		mkdir -p $$FEATURE_DIR/data/repositories; \
+		mkdir -p $$FEATURE_DIR/domain/entities; \
+		mkdir -p $$FEATURE_DIR/domain/repositories; \
+		mkdir -p $$FEATURE_DIR/domain/use_cases; \
+		mkdir -p $$FEATURE_DIR/presentation/bloc; \
+		mkdir -p $$FEATURE_DIR/presentation/pages; \
+		echo "Created clean feature: $$FEATURE_DIR"; \
 	fi
 
 # Để tránh lỗi khi gọi make với nhiều target

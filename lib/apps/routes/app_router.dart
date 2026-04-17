@@ -1,13 +1,38 @@
 import 'dart:async';
 
+import 'package:flution_ai/features/feature_auth/presentation/pages/login_page.dart';
+import 'package:flution_ai/features/feature_splash/presentation/pages/splash_page.dart';
+import 'package:flution_ai/share/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
-  static GoRouter createRouter() {
+  static GoRouter createRouter({String? initialLocation}) {
     return GoRouter(
       debugLogDiagnostics: true,
-      routes: [],
+      initialLocation: initialLocation ?? AppRoutes.splashPath,
+      routes: [
+        // ==================== Splash Route ====================
+        GoRoute(
+          path: AppRoutes.splashPath,
+          name: AppRoutes.splash,
+          pageBuilder:
+              (context, state) => _buildPageWithTransition(
+                key: state.pageKey,
+                child: const SplashPage(),
+              ),
+        ),
+        // ==================== Auth Route ====================
+        GoRoute(
+          path: AppRoutes.loginPath,
+          name: AppRoutes.login,
+          pageBuilder:
+              (context, state) => _buildPageWithTransition(
+                key: state.pageKey,
+                child: const LoginPage(),
+              ),
+        ),
+      ],
       errorBuilder:
           (context, state) =>
               const Scaffold(body: Center(child: Text('Page not found'))),

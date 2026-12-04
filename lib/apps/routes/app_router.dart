@@ -5,10 +5,18 @@ import 'package:flution_ai/core/network/auth_session.dart';
 import 'package:flution_ai/features/auth/domain/repositories/auth_repository.dart';
 import 'package:flution_ai/features/auth/presentation/bloc/login_cubit.dart';
 import 'package:flution_ai/features/auth/presentation/pages/login_page.dart';
+import 'package:flution_ai/features/coach/presentation/bloc/coach_cubit.dart';
+import 'package:flution_ai/features/coach/presentation/pages/coach_page.dart';
+import 'package:flution_ai/features/coach/presentation/widgets/habit_card.dart';
 import 'package:flution_ai/features/home/presentation/bloc/home_cubit.dart';
 import 'package:flution_ai/features/home/presentation/pages/home_page.dart';
 import 'package:flution_ai/features/home/presentation/pages/main_shell.dart';
-import 'package:flution_ai/features/home/presentation/pages/placeholder_page.dart';
+import 'package:flution_ai/features/ielts/presentation/bloc/ielts_cubit.dart';
+import 'package:flution_ai/features/ielts/presentation/pages/ielts_page.dart';
+import 'package:flution_ai/features/profile/presentation/bloc/profile_cubit.dart';
+import 'package:flution_ai/features/profile/presentation/pages/profile_page.dart';
+import 'package:flution_ai/features/voice_chat/presentation/bloc/voice_chat_cubit.dart';
+import 'package:flution_ai/features/voice_chat/presentation/pages/voice_chat_page.dart';
 import 'package:flution_ai/local_storage/storage/token_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -77,20 +85,65 @@ class AppRouter {
                 ),
               ],
             ),
-            _buildTab(ieltsPath, 'IELTS'),
-            _buildTab(voiceChatPath, 'Voice chat'),
-            _buildTab(coachPath, 'Your coach'),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: ieltsPath,
+                  builder:
+                      (context, _) => BlocProvider(
+                        create: (_) => locator<IeltsCubit>()..load(),
+                        child: const IeltsPage(),
+                      ),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: voiceChatPath,
+                  builder:
+                      (context, _) => BlocProvider(
+                        create: (_) => locator<VoiceChatCubit>()..load(),
+                        child: const VoiceChatPage(),
+                      ),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: coachPath,
+                  builder:
+                      (context, _) => BlocProvider(
+                        create: (_) => locator<CoachCubit>()..load(),
+                        // Màn luyện tập riêng chưa có, tạm mở tab tương ứng
+                        child: CoachPage(
+                          onPractice: (_) => context.go(ieltsPath),
+                          onSource:
+                              (source) => context.go(
+                                source == PracticeSource.freeSpeaking
+                                    ? voiceChatPath
+                                    : ieltsPath,
+                              ),
+                          onOpenProfile: () => context.go(profilePath),
+                        ),
+                      ),
+                ),
+              ],
+            ),
             StatefulShellBranch(
               routes: [
                 GoRoute(
                   path: profilePath,
                   builder:
-                      (context, _) => PlaceholderPage(
-                        title: 'Profile',
-                        onLogout: () async {
-                          await locator<AuthRepository>().logout();
-                          if (context.mounted) context.go(loginPath);
-                        },
+                      (context, _) => BlocProvider(
+                        create: (_) => locator<ProfileCubit>()..load(),
+                        child: ProfilePage(
+                          onLogout: () async {
+                            await locator<AuthRepository>().logout();
+                            if (context.mounted) context.go(loginPath);
+                          },
+                        ),
                       ),
                 ),
               ],
@@ -109,14 +162,6 @@ class AppRouter {
     'free_speaking' || 'pronunciation' => voiceChatPath,
     _ => ieltsPath,
   };
-
-  static StatefulShellBranch _buildTab(String path, String title) {
-    return StatefulShellBranch(
-      routes: [
-        GoRoute(path: path, builder: (_, _) => PlaceholderPage(title: title)),
-      ],
-    );
-  }
 
   /// Build page with custom transition animation
   static Page<dynamic> _buildPageWithTransition({

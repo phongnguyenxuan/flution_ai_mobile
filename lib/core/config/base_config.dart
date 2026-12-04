@@ -25,6 +25,10 @@ class BaseConfig {
 
   String get packageName => dotenv.env['PACKAGE_NAME'] ?? '';
 
+  /// Địa chỉ Google chuyển về sau khi đăng nhập, giống
+  /// `VITE_PUBLIC_AUTH_GOOGLE_CALLBACK_URL` của web
+  String get googleRedirectUri => dotenv.env['GOOGLE_REDIRECT_URI'] ?? '';
+
   const BaseConfig({
     required this.flavor,
     this.contentType = 'application/json',

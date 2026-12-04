@@ -1,13 +1,32 @@
 import 'dart:async';
 
+import 'package:flution_ai/core/di/injection.dart';
+import 'package:flution_ai/features/auth/presentation/bloc/login_cubit.dart';
+import 'package:flution_ai/features/auth/presentation/pages/login_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
+  static const String loginPath = '/login';
+
   static GoRouter createRouter() {
     return GoRouter(
       debugLogDiagnostics: true,
-      routes: [],
+      initialLocation: loginPath,
+      routes: [
+        GoRoute(
+          path: loginPath,
+          pageBuilder:
+              (context, state) => _buildPageWithTransition(
+                key: state.pageKey,
+                child: BlocProvider(
+                  create: (_) => locator<LoginCubit>(),
+                  child: const LoginPage(),
+                ),
+              ),
+        ),
+      ],
       errorBuilder:
           (context, state) =>
               const Scaffold(body: Center(child: Text('Page not found'))),

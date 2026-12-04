@@ -1,5 +1,6 @@
 import 'package:flution_ai/apps/routes/app_router.dart';
 import 'package:flution_ai/core/config/base_config.dart';
+import 'package:flution_ai/core/di/injection.dart';
 import 'package:flution_ai/design_system/theme/dark_theme.dart';
 import 'package:flution_ai/design_system/theme/light_theme.dart';
 import 'package:flution_ai/design_system/theme/theme_provider.dart';
@@ -15,7 +16,8 @@ Future<void> initialSetup(
 ) async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // await DependencyManager.inject(config);
+  // Đăng ký cả network layer (Dio, interceptors, token storage)
+  await DependencyManager.inject(config);
 
   // await Firebase.initializeApp(options: firebaseOptions);
 
@@ -38,8 +40,6 @@ Future<void> initialSetup(
   //     return false;
   //   };
   // }
-
-  // _initializeNetworkLayer();
 
   // if (kDebugMode) configForDebug();
 

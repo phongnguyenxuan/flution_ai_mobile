@@ -38,6 +38,7 @@ android {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             resValue("string", "app_name", "Flution AI Dev")
+            manifestPlaceholders["authRedirectHost"] = "staging.flutionai.com"
         }
 
         create("stag") {
@@ -45,11 +46,13 @@ android {
             applicationIdSuffix = ".stag"
             versionNameSuffix = "-stag"
             resValue("string", "app_name", "Flution AI Stag")
+            manifestPlaceholders["authRedirectHost"] = "staging.flutionai.com"
         }
 
         create("prod") {
             dimension = "environment"
             resValue("string", "app_name", "Flution AI")
+            manifestPlaceholders["authRedirectHost"] = "app.flutionai.com"
         }
     }
 

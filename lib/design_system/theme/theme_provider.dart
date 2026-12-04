@@ -1,12 +1,12 @@
 import 'package:flution_ai/local_storage/storage/theme_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-// import 'package:local_storage/storage/theme_storage.dart';
 
 class ThemeCubit extends Cubit<ThemeMode> {
   final ThemeStorage _themeStorage;
 
-  ThemeCubit(this._themeStorage) : super(ThemeMode.system) {
+  // Mặc định light vì web chỉ có giao diện sáng.
+  ThemeCubit(this._themeStorage) : super(ThemeMode.light) {
     _loadSavedTheme();
   }
 
@@ -17,7 +17,7 @@ class ThemeCubit extends Cubit<ThemeMode> {
       debugPrint('🎨 ThemeCubit - Đã tải theme đã lưu: ${savedTheme.name}');
       emit(savedTheme);
     } else {
-      debugPrint('🎨 ThemeCubit - Không có theme đã lưu, dùng theo hệ thống');
+      debugPrint('🎨 ThemeCubit - Không có theme đã lưu, dùng light như web');
     }
   }
 

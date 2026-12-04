@@ -1,7 +1,13 @@
 import 'package:flution_ai/apps/routes/app_router.dart';
 import 'package:flution_ai/core/config/base_config.dart';
+import 'package:flution_ai/design_system/theme/dark_theme.dart';
+import 'package:flution_ai/design_system/theme/light_theme.dart';
+import 'package:flution_ai/design_system/theme/theme_provider.dart';
+import 'package:flution_ai/local_storage/storage/theme_storage.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> initialSetup(
   BaseConfig config,
@@ -37,7 +43,11 @@ Future<void> initialSetup(
 
   // if (kDebugMode) configForDebug();
 
-  runApp(const MyApp());
+  final themeStorage = ThemeStorage(await SharedPreferences.getInstance());
+
+  runApp(
+    BlocProvider(create: (_) => ThemeCubit(themeStorage), child: const MyApp()),
+  );
 }
 
 class MyApp extends StatefulWidget {
@@ -58,9 +68,15 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      routerConfig: _router,
+    return BlocBuilder<ThemeCubit, ThemeMode>(
+      builder:
+          (context, themeMode) => MaterialApp.router(
+            debugShowCheckedModeBanner: false,
+            theme: AppLightTheme.theme,
+            darkTheme: AppDarkTheme.theme,
+            themeMode: themeMode,
+            routerConfig: _router,
+          ),
     );
   }
 }

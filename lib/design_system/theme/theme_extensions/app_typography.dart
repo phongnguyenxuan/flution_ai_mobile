@@ -12,6 +12,9 @@ class AppTypographyExtension extends ThemeExtension<AppTypographyExtension> {
   final TextStyle helper;
   final TextStyle input;
 
+  /// Serif style for exam questions.
+  final TextStyle question;
+
   const AppTypographyExtension({
     required this.button,
     required this.caption,
@@ -19,17 +22,19 @@ class AppTypographyExtension extends ThemeExtension<AppTypographyExtension> {
     required this.error,
     required this.helper,
     required this.input,
+    required this.question,
   });
 
   /// Default typography styles
   static AppTypographyExtension standard() {
-    return const AppTypographyExtension(
+    return AppTypographyExtension(
       button: AppTypography.button,
       caption: AppTypography.caption,
       overline: AppTypography.overline,
       error: AppTypography.error,
       helper: AppTypography.helper,
       input: AppTypography.input,
+      question: AppTypography.questionLarge,
     );
   }
 
@@ -41,6 +46,7 @@ class AppTypographyExtension extends ThemeExtension<AppTypographyExtension> {
     TextStyle? error,
     TextStyle? helper,
     TextStyle? input,
+    TextStyle? question,
   }) {
     return AppTypographyExtension(
       button: button ?? this.button,
@@ -49,6 +55,7 @@ class AppTypographyExtension extends ThemeExtension<AppTypographyExtension> {
       error: error ?? this.error,
       helper: helper ?? this.helper,
       input: input ?? this.input,
+      question: question ?? this.question,
     );
   }
 
@@ -63,6 +70,7 @@ class AppTypographyExtension extends ThemeExtension<AppTypographyExtension> {
       error: TextStyle.lerp(error, other.error, t)!,
       helper: TextStyle.lerp(helper, other.helper, t)!,
       input: TextStyle.lerp(input, other.input, t)!,
+      question: TextStyle.lerp(question, other.question, t)!,
     );
   }
 }

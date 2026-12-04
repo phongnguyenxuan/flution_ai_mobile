@@ -1,194 +1,106 @@
 import 'package:flutter/material.dart';
 
-/// Design token: Typography styles for the application
-/// Following Material 3 typography system
+/// Design token: Typography.
+///
+/// The web app renders everything in Lexend, and exam questions in Fraunces.
+/// Sizes and line heights are the web's `text-*` utilities.
 class AppTypography {
   AppTypography._();
 
-  // Font families
-  static const String primaryFontFamily = 'Roboto';
-  static const String secondaryFontFamily = 'Roboto';
+  // Font families, bundled from `assets/fonts` (see `pubspec.yaml`). Fraunces
+  // ships in SemiBold only, the one weight the web's question style uses.
+  static const String primaryFontFamily = 'Lexend';
+  static const String serifFontFamily = 'Fraunces';
+  static const List<String> serifFontFamilyFallback = ['Georgia', 'serif'];
 
-  // Display styles (largest text)
-  static const TextStyle displayLarge = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 57,
-    fontWeight: FontWeight.w400,
-    height: 1.12,
-    letterSpacing: -0.25,
-  );
+  // Weights available on web
+  static const FontWeight light = FontWeight.w300;
+  static const FontWeight regular = FontWeight.w400;
+  static const FontWeight medium = FontWeight.w500;
+  static const FontWeight semibold = FontWeight.w600;
+  static const FontWeight bold = FontWeight.w700;
 
-  static const TextStyle displayMedium = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 45,
-    fontWeight: FontWeight.w400,
-    height: 1.16,
-    letterSpacing: 0,
-  );
+  static TextStyle _style(
+    double size,
+    double lineHeight, [
+    FontWeight weight = regular,
+  ]) {
+    return TextStyle(
+      fontFamily: primaryFontFamily,
+      fontSize: size,
+      fontWeight: weight,
+      height: lineHeight / size,
+      leadingDistribution: TextLeadingDistribution.even,
+      letterSpacing: 0,
+    );
+  }
 
-  static const TextStyle displaySmall = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 36,
-    fontWeight: FontWeight.w400,
-    height: 1.22,
-    letterSpacing: 0,
-  );
+  // Web scale
+  static final TextStyle textXs = _style(12, 16);
+  static final TextStyle textSm = _style(12, 18);
+  static final TextStyle textMd = _style(14, 20);
+  static final TextStyle textBase = _style(16, 24);
+  static final TextStyle textLg = _style(16, 22);
+  static final TextStyle textXl = _style(17, 24);
+  static final TextStyle text2xl = _style(20, 28);
+  static final TextStyle text3xl = _style(24, 32);
+  static final TextStyle text4xl = _style(30, 36);
+  static final TextStyle text5xl = _style(48, 48);
+  static final TextStyle text6xl = _style(60, 60);
+  static final TextStyle h1 = _style(28, 36, bold);
+  static final TextStyle h2 = _style(22, 30, semibold);
+  static final TextStyle h3 = _style(18, 26, semibold);
+  static final TextStyle h4 = _style(15, 21, semibold);
 
-  // Headline styles
-  static const TextStyle headlineLarge = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 32,
-    fontWeight: FontWeight.w400,
-    height: 1.25,
-    letterSpacing: 0,
+  // Material 3 roles mapped onto the web scale
+  static final TextStyle displayLarge = text6xl.copyWith(fontWeight: bold);
+  static final TextStyle displayMedium = text5xl.copyWith(fontWeight: bold);
+  static final TextStyle displaySmall = text4xl.copyWith(fontWeight: bold);
+  static final TextStyle headlineLarge = h1;
+  static final TextStyle headlineMedium = text3xl.copyWith(
+    fontWeight: semibold,
   );
+  static final TextStyle headlineSmall = h2;
+  static final TextStyle titleLarge = h3;
+  static final TextStyle titleMedium = textLg.copyWith(fontWeight: semibold);
+  static final TextStyle titleSmall = textMd.copyWith(fontWeight: semibold);
+  static final TextStyle bodyLarge = textLg;
+  static final TextStyle bodyMedium = textMd;
+  static final TextStyle bodySmall = textSm;
+  static final TextStyle labelLarge = textMd.copyWith(fontWeight: medium);
+  static final TextStyle labelMedium = textXs.copyWith(fontWeight: medium);
+  static final TextStyle labelSmall = textXs.copyWith(fontWeight: medium);
 
-  static const TextStyle headlineMedium = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 28,
-    fontWeight: FontWeight.w400,
-    height: 1.29,
-    letterSpacing: 0,
-  );
+  // Specific use cases
+  static final TextStyle button = labelLarge;
+  static final TextStyle caption = textXs;
 
-  static const TextStyle headlineSmall = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 24,
-    fontWeight: FontWeight.w400,
-    height: 1.33,
-    letterSpacing: 0,
-  );
+  /// Eyebrow label above a section (`SectionLabel` on web).
+  static final TextStyle overline = textXs.copyWith(fontWeight: semibold);
+  static final TextStyle error = textSm;
+  static final TextStyle helper = textXs;
+  static final TextStyle input = textLg;
 
-  // Title styles
-  static const TextStyle titleLarge = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 22,
-    fontWeight: FontWeight.w500,
-    height: 1.27,
-    letterSpacing: 0,
-  );
+  static TextStyle _question(double size, double height) {
+    return TextStyle(
+      fontFamily: serifFontFamily,
+      fontFamilyFallback: serifFontFamilyFallback,
+      fontSize: size,
+      fontWeight: semibold,
+      height: height,
+      leadingDistribution: TextLeadingDistribution.even,
+      letterSpacing: size * -0.012,
+    );
+  }
 
-  static const TextStyle titleMedium = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 16,
-    fontWeight: FontWeight.w500,
-    height: 1.5,
-    letterSpacing: 0.15,
-  );
-
-  static const TextStyle titleSmall = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 14,
-    fontWeight: FontWeight.w500,
-    height: 1.43,
-    letterSpacing: 0.1,
-  );
-
-  // Body styles
-  static const TextStyle bodyLarge = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 16,
-    fontWeight: FontWeight.w400,
-    height: 1.5,
-    letterSpacing: 0.5,
-  );
-
-  static const TextStyle bodyMedium = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 14,
-    fontWeight: FontWeight.w400,
-    height: 1.43,
-    letterSpacing: 0.25,
-  );
-
-  static const TextStyle bodySmall = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 12,
-    fontWeight: FontWeight.w400,
-    height: 1.33,
-    letterSpacing: 0.4,
-  );
-
-  // Label styles (buttons, chips, etc.)
-  static const TextStyle labelLarge = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 14,
-    fontWeight: FontWeight.w500,
-    height: 1.43,
-    letterSpacing: 0.1,
-  );
-
-  static const TextStyle labelMedium = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 12,
-    fontWeight: FontWeight.w500,
-    height: 1.33,
-    letterSpacing: 0.5,
-  );
-
-  static const TextStyle labelSmall = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 11,
-    fontWeight: FontWeight.w500,
-    height: 1.45,
-    letterSpacing: 0.5,
-  );
-
-  // Custom styles for specific use cases
-  static const TextStyle button = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 14,
-    fontWeight: FontWeight.w600,
-    height: 1.43,
-    letterSpacing: 0.5,
-  );
-
-  static const TextStyle caption = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 12,
-    fontWeight: FontWeight.w400,
-    height: 1.33,
-    letterSpacing: 0.4,
-  );
-
-  static const TextStyle overline = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 10,
-    fontWeight: FontWeight.w500,
-    height: 1.6,
-    letterSpacing: 1.5,
-  );
-
-  // Error message style
-  static const TextStyle error = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 12,
-    fontWeight: FontWeight.w400,
-    height: 1.33,
-    letterSpacing: 0.4,
-  );
-
-  // Helper text style
-  static const TextStyle helper = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 12,
-    fontWeight: FontWeight.w400,
-    height: 1.33,
-    letterSpacing: 0.4,
-  );
-
-  // Input text style
-  static const TextStyle input = TextStyle(
-    fontFamily: primaryFontFamily,
-    fontSize: 16,
-    fontWeight: FontWeight.w400,
-    height: 1.5,
-    letterSpacing: 0.5,
-  );
+  // Exam questions (`QuestionText` on web)
+  static final TextStyle questionMedium = _question(16, 1.375);
+  static final TextStyle questionLarge = _question(20, 1.25);
+  static final TextStyle questionExtraLarge = _question(27.2, 1.16);
 
   /// Create a TextTheme with all styles
   static TextTheme createTextTheme() {
-    return const TextTheme(
+    return TextTheme(
       displayLarge: displayLarge,
       displayMedium: displayMedium,
       displaySmall: displaySmall,

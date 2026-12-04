@@ -12,6 +12,9 @@ class AppRadiusExtension extends ThemeExtension<AppRadiusExtension> {
   final double bottomSheet;
   final double chip;
   final double container;
+  final double tooltip;
+  final double popover;
+  final double tile;
 
   const AppRadiusExtension({
     required this.button,
@@ -21,6 +24,9 @@ class AppRadiusExtension extends ThemeExtension<AppRadiusExtension> {
     required this.bottomSheet,
     required this.chip,
     required this.container,
+    required this.tooltip,
+    required this.popover,
+    required this.tile,
   });
 
   /// Default radius values
@@ -33,6 +39,9 @@ class AppRadiusExtension extends ThemeExtension<AppRadiusExtension> {
       bottomSheet: AppRadius.bottomSheet,
       chip: AppRadius.chip,
       container: AppRadius.container,
+      tooltip: AppRadius.tooltip,
+      popover: AppRadius.popover,
+      tile: AppRadius.tile,
     );
   }
 
@@ -45,6 +54,9 @@ class AppRadiusExtension extends ThemeExtension<AppRadiusExtension> {
     double? bottomSheet,
     double? chip,
     double? container,
+    double? tooltip,
+    double? popover,
+    double? tile,
   }) {
     return AppRadiusExtension(
       button: button ?? this.button,
@@ -54,6 +66,9 @@ class AppRadiusExtension extends ThemeExtension<AppRadiusExtension> {
       bottomSheet: bottomSheet ?? this.bottomSheet,
       chip: chip ?? this.chip,
       container: container ?? this.container,
+      tooltip: tooltip ?? this.tooltip,
+      popover: popover ?? this.popover,
+      tile: tile ?? this.tile,
     );
   }
 
@@ -69,6 +84,9 @@ class AppRadiusExtension extends ThemeExtension<AppRadiusExtension> {
       bottomSheet: lerpDouble(bottomSheet, other.bottomSheet, t) ?? bottomSheet,
       chip: lerpDouble(chip, other.chip, t) ?? chip,
       container: lerpDouble(container, other.container, t) ?? container,
+      tooltip: lerpDouble(tooltip, other.tooltip, t) ?? tooltip,
+      popover: lerpDouble(popover, other.popover, t) ?? popover,
+      tile: lerpDouble(tile, other.tile, t) ?? tile,
     );
   }
 

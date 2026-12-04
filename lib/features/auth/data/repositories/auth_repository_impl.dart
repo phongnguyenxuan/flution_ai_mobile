@@ -62,6 +62,9 @@ class AuthRepositoryImpl implements AuthRepository {
     );
   }
 
+  @override
+  Future<void> logout() => _tokenStorage.clear();
+
   Future<Either<ApiFailure, SocialLoginResult>> _signInInBrowser(
     Uri authUrl,
     Uri redirectUri,

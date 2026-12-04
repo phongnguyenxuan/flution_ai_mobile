@@ -10,7 +10,6 @@ dependencies:
      connectivity_plus: ^7.0.0
      dartz: ^0.10.1
      dio: ^5.9.2
-     equatable: ^2.0.8
      flutter:
           sdk: flutter
      flutter_bloc: ^9.1.1
@@ -19,6 +18,7 @@ dependencies:
      flutter_localizations:
           sdk: flutter
      flutter_secure_storage: ^10.0.0
+     flutter_svg: 2.2.3
      # 5.x cần Android Gradle Plugin 8.9.1, project đang dùng 8.7.0
      flutter_web_auth_2: ^4.1.0
      freezed: ^3.2.3
@@ -42,6 +42,12 @@ dev_dependencies:
      retrofit_generator: ^10.2.0
      json_serializable: ^6.11.2
 
+# .env.* trùng tên hằng (aEnv) và được đọc qua flutter_dotenv
+flutter_gen:
+     assets:
+          exclude:
+               - .env*
+
 flutter:
      uses-material-design: true
      generate: true
@@ -50,6 +56,8 @@ flutter:
           - .env.stag
           - .env.prod
           - assets/icons/
+          - assets/icons/lucide/
+          - assets/icons/phosphor/
           - assets/images/
      # SIL Open Font License; copyright and license are embedded in each file.
      fonts:

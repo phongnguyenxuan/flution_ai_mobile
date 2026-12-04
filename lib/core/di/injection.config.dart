@@ -29,6 +29,16 @@ import 'package:flution_ai/features/auth/domain/usecases/login_with_google_use_c
     as _i673;
 import 'package:flution_ai/features/auth/presentation/bloc/login_cubit.dart'
     as _i1067;
+import 'package:flution_ai/features/home/data/datasources/home_remote_data_source.dart'
+    as _i828;
+import 'package:flution_ai/features/home/data/repositories/home_repository_impl.dart'
+    as _i717;
+import 'package:flution_ai/features/home/domain/repositories/home_repository.dart'
+    as _i979;
+import 'package:flution_ai/features/home/domain/usecases/load_home_use_case.dart'
+    as _i4;
+import 'package:flution_ai/features/home/presentation/bloc/home_cubit.dart'
+    as _i473;
 import 'package:flution_ai/local_storage/storage/token_storage.dart' as _i84;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
@@ -70,6 +80,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i451.AuthRemoteDataSource>(
       () => _i451.AuthRemoteDataSource(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i828.HomeRemoteDataSource>(
+      () => _i828.HomeRemoteDataSource(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i979.HomeRepository>(
+      () => _i717.HomeRepositoryImpl(gh<_i828.HomeRemoteDataSource>()),
+    );
     gh.lazySingleton<_i486.AuthRepository>(
       () => _i472.AuthRepositoryImpl(
         gh<_i451.AuthRemoteDataSource>(),
@@ -77,6 +93,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i84.TokenStorage>(),
         gh<_i4.BaseConfig>(),
       ),
+    );
+    gh.lazySingleton<_i4.LoadHomeUseCase>(
+      () => _i4.LoadHomeUseCase(gh<_i979.HomeRepository>()),
+    );
+    gh.factory<_i473.HomeCubit>(
+      () => _i473.HomeCubit(gh<_i4.LoadHomeUseCase>()),
     );
     gh.lazySingleton<_i301.LoginUseCase>(
       () => _i301.LoginUseCase(gh<_i486.AuthRepository>()),

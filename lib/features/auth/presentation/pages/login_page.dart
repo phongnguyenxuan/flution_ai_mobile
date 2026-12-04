@@ -1,3 +1,4 @@
+import 'package:flution_ai/apps/routes/app_router.dart';
 import 'package:flution_ai/core/error/api_failures.dart';
 import 'package:flution_ai/design_system/theme/theme_extensions/app_colors.dart';
 import 'package:flution_ai/design_system/theme/tokens/radius.dart';
@@ -7,6 +8,7 @@ import 'package:flution_ai/features/auth/presentation/widgets/google_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 /// Màn đăng nhập bằng Google hoặc email, theo `LoginForm` của web app
 class LoginPage extends StatefulWidget {
@@ -68,11 +70,12 @@ class _LoginPageState extends State<LoginPage> {
               constraints: const BoxConstraints(maxWidth: _maxFormWidth),
               child: BlocConsumer<LoginCubit, LoginState>(
                 listener: (context, state) {
-                  if (state.status == LoginStatus.success &&
-                      state.method == LoginMethod.email) {
+                  if (state.status != LoginStatus.success) return;
+                  if (state.method == LoginMethod.email) {
                     // Cho trình quản lý mật khẩu lưu thông tin
                     TextInput.finishAutofillContext();
                   }
+                  context.go(AppRouter.homePath);
                 },
                 builder: (context, state) {
                   return Column(
@@ -97,10 +100,6 @@ class _LoginPageState extends State<LoginPage> {
                         _ErrorBanner(
                           message: failure.nonTranslatedFailureMessage,
                         ),
-                        const SizedBox(height: AppSpacing.s6),
-                      ],
-                      if (state.status == LoginStatus.success) ...[
-                        const _SuccessBanner(),
                         const SizedBox(height: AppSpacing.s6),
                       ],
                       Card(child: _buildForm(theme, colors, state)),
@@ -251,21 +250,6 @@ class _ErrorBanner extends StatelessWidget {
       textColor: error,
       fill: error.withValues(alpha: 0.1),
       border: error,
-    );
-  }
-}
-
-class _SuccessBanner extends StatelessWidget {
-  const _SuccessBanner();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<AppColorsExtension>()!;
-    return _Banner(
-      message: 'Logged in successfully',
-      textColor: colors.onSuccessContainer,
-      fill: colors.successContainer,
-      border: colors.success,
     );
   }
 }

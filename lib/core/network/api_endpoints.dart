@@ -15,6 +15,22 @@ abstract final class ApiEndpoints {
   static const String recentAttempts = 'client/ielts-practice/attempts/recent';
   static const String writingSessions = 'client/writing-sessions';
 
+  static const String coachProfile = 'client/me/coach-profile';
+  static const String progressSkills = 'client/progress/skills';
+  static const String bandEstimate = 'client/progress/band-estimate';
+  static const String subscription = 'client/me/subscription';
+
+  static const String currentForecast = 'client/ielts/forecast/current';
+  static const String duels = 'client/duels';
+
+  static const String inProgressSessions = 'client/home/sessions/in-progress';
+  static const String dailyPrompts = 'client/home/daily-checkin/prompts';
+  static const String speakingSessions = 'client/speaking-sessions';
+
+  static const String referrals = 'client/referrals/me';
+  static const String completedMockTests =
+      'client/ielts-test-room/sessions/completed';
+
   /// Các endpoint không gắn access token và không kích hoạt refresh
   static const Set<String> public = {
     login,

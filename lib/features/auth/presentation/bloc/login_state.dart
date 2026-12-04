@@ -4,23 +4,19 @@ enum LoginStatus { initial, submitting, success, failure }
 
 enum LoginMethod { email, google }
 
-class LoginState extends Equatable {
-  final LoginStatus status;
+@freezed
+abstract class LoginState with _$LoginState {
+  const LoginState._();
 
-  /// Cách đăng nhập đang chạy hoặc vừa chạy xong
-  final LoginMethod? method;
+  const factory LoginState({
+    @Default(LoginStatus.initial) LoginStatus status,
 
-  /// Chỉ có khi [status] là [LoginStatus.failure]
-  final ApiFailure? failure;
+    /// Cách đăng nhập đang chạy hoặc vừa chạy xong
+    LoginMethod? method,
 
-  const LoginState({
-    this.status = LoginStatus.initial,
-    this.method,
-    this.failure,
-  });
+    /// Chỉ có khi [status] là [LoginStatus.failure]
+    ApiFailure? failure,
+  }) = _LoginState;
 
   bool get isSubmitting => status == LoginStatus.submitting;
-
-  @override
-  List<Object?> get props => [status, method, failure];
 }

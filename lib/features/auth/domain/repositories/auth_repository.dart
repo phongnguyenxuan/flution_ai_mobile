@@ -12,4 +12,7 @@ abstract interface class AuthRepository {
 
   /// Đăng nhập Google qua trình duyệt (giống web) rồi lưu token
   Future<Either<ApiFailure, SocialLoginResult>> loginWithGoogle();
+
+  /// Xoá token trên máy. Web cũng không gọi API khi đăng xuất.
+  Future<void> logout();
 }

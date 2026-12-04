@@ -1,11 +1,12 @@
-import 'package:equatable/equatable.dart';
 import 'package:flution_ai/core/error/api_failures.dart';
 import 'package:flution_ai/features/auth/domain/repositories/auth_repository.dart';
 import 'package:flution_ai/features/auth/domain/usecases/login_use_case.dart';
 import 'package:flution_ai/features/auth/domain/usecases/login_with_google_use_case.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
+part 'login_cubit.freezed.dart';
 part 'login_state.dart';
 
 @injectable

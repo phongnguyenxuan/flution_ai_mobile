@@ -1,0 +1,32 @@
+<svg
+  width="24"
+  height="24"
+  viewBox="0 0 25 25"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M22.8909 12.4435C22.8909 17.9663 18.4137 22.4435 12.8909 22.4435C7.36802 22.4435 2.89087 17.9663 2.89087 12.4435C2.89087 6.92063 7.36802 2.44348 12.8909 2.44348C18.4137 2.44348 22.8909 6.92063 22.8909 12.4435Z"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M2.89087 13.3941C9.03599 14.0042 14.4486 8.55825 13.8415 2.44348"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M11.9416 22.4437C11.3315 16.2985 16.7774 10.8859 22.8922 11.493"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M17.8909 20.4435C17.8909 13.2638 12.0706 7.44348 4.89087 7.44348"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+</svg>

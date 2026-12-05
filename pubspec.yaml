@@ -7,7 +7,8 @@ environment:
      sdk: ^3.7.0
 
 dependencies:
-     connectivity_plus: ^7.0.0
+     # livekit_client 2.4.x chưa nhận connectivity_plus 7
+     connectivity_plus: ^6.1.0
      dartz: ^0.10.1
      dio: ^5.9.2
      flutter:
@@ -28,10 +29,17 @@ dependencies:
      injectable: ^2.7.1+4
      intl: ^0.20.2
      json_annotation: ^4.9.0
+     # Bản mới hơn cần Dart 3.10 hoặc đụng retrofit_generator
+     livekit_client: ^2.4.8
      logger: ^2.6.2
      # 4.9.2 thêm Parser.DartMappable mà retrofit_generator 10.2.0 chưa hỗ trợ
      retrofit: 4.9.1
      shared_preferences: ^2.5.3
+
+# Mã protobuf sẵn trong livekit_client 2.4.8 chỉ biên dịch được với bản 3.
+# retrofit_generator đòi bản 5 nhưng project chưa dùng retrofit.
+dependency_overrides:
+     protobuf: ^3.1.0
 
 dev_dependencies:
      flutter_test:

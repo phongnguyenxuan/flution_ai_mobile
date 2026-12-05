@@ -12,7 +12,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// Màn Voice chat theo mock "04 Voice chat" trên Figma, nội dung giống web
 /// `/speaking`. Cần một [VoiceChatCubit] ở phía trên.
 class VoiceChatPage extends StatelessWidget {
-  const VoiceChatPage({super.key});
+  /// Mở màn nói chuyện: tiếp cuộc [sessionId], theo [topicId], hoặc tự do
+  final void Function({String? sessionId, int? topicId}) onStartSession;
+
+  const VoiceChatPage({super.key, required this.onStartSession});
 
   void _comingSoon(BuildContext context) =>
       ScaffoldMessenger.of(context)
@@ -38,10 +41,10 @@ class VoiceChatPage extends StatelessWidget {
                     const SizedBox(height: AppSpacing.s4),
                     VoiceChatHero(
                       hub: hub,
-                      onStart: soon,
-                      onTopic: (_) => soon(),
+                      onStart: () => onStartSession(),
+                      onTopic: (topic) => onStartSession(topicId: topic.id),
                       onMoreTopics: soon,
-                      onResume: soon,
+                      onResume: () => onStartSession(sessionId: hub.resume?.id),
                       onViewAll: soon,
                     ),
                     const SizedBox(height: AppSpacing.s4),

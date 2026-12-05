@@ -71,16 +71,56 @@ import 'package:flution_ai/features/profile/domain/usecases/load_profile_use_cas
     as _i784;
 import 'package:flution_ai/features/profile/presentation/bloc/profile_cubit.dart'
     as _i121;
+import 'package:flution_ai/features/voice_chat/data/datasources/live_kit_voice_room_factory.dart'
+    as _i739;
 import 'package:flution_ai/features/voice_chat/data/datasources/voice_chat_remote_data_source.dart'
     as _i792;
+import 'package:flution_ai/features/voice_chat/data/datasources/voice_session_remote_data_source.dart'
+    as _i759;
 import 'package:flution_ai/features/voice_chat/data/repositories/voice_chat_repository_impl.dart'
     as _i635;
+import 'package:flution_ai/features/voice_chat/data/repositories/voice_session_repository_impl.dart'
+    as _i430;
 import 'package:flution_ai/features/voice_chat/domain/repositories/voice_chat_repository.dart'
     as _i334;
+import 'package:flution_ai/features/voice_chat/domain/repositories/voice_session_repository.dart'
+    as _i502;
+import 'package:flution_ai/features/voice_chat/domain/services/voice_room_factory.dart'
+    as _i269;
+import 'package:flution_ai/features/voice_chat/domain/usecases/check_credits_use_case.dart'
+    as _i714;
+import 'package:flution_ai/features/voice_chat/domain/usecases/complete_session_use_case.dart'
+    as _i819;
+import 'package:flution_ai/features/voice_chat/domain/usecases/create_session_use_case.dart'
+    as _i692;
+import 'package:flution_ai/features/voice_chat/domain/usecases/generate_answer_idea_use_case.dart'
+    as _i811;
+import 'package:flution_ai/features/voice_chat/domain/usecases/load_ai_context_use_case.dart'
+    as _i283;
+import 'package:flution_ai/features/voice_chat/domain/usecases/load_live_kit_access_use_case.dart'
+    as _i327;
+import 'package:flution_ai/features/voice_chat/domain/usecases/load_session_detail_use_case.dart'
+    as _i335;
+import 'package:flution_ai/features/voice_chat/domain/usecases/load_session_messages_use_case.dart'
+    as _i1016;
 import 'package:flution_ai/features/voice_chat/domain/usecases/load_voice_chat_use_case.dart'
     as _i506;
+import 'package:flution_ai/features/voice_chat/domain/usecases/patch_transcript_use_case.dart'
+    as _i416;
+import 'package:flution_ai/features/voice_chat/domain/usecases/save_ai_message_use_case.dart'
+    as _i278;
+import 'package:flution_ai/features/voice_chat/domain/usecases/save_user_message_use_case.dart'
+    as _i258;
+import 'package:flution_ai/features/voice_chat/presentation/bloc/session_connection.dart'
+    as _i476;
+import 'package:flution_ai/features/voice_chat/presentation/bloc/session_loader.dart'
+    as _i145;
+import 'package:flution_ai/features/voice_chat/presentation/bloc/transcript_recorder.dart'
+    as _i790;
 import 'package:flution_ai/features/voice_chat/presentation/bloc/voice_chat_cubit.dart'
     as _i843;
+import 'package:flution_ai/features/voice_chat/presentation/bloc/voice_session_cubit.dart'
+    as _i667;
 import 'package:flution_ai/local_storage/storage/token_storage.dart' as _i84;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
@@ -104,6 +144,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i1057.WebAuthDataSource>(
       () => _i1057.WebAuthDataSource(),
+    );
+    gh.lazySingleton<_i269.VoiceRoomFactory>(
+      () => _i739.LiveKitVoiceRoomFactory(),
+    );
+    gh.factory<_i476.SessionConnection>(
+      () => _i476.SessionConnection(gh<_i269.VoiceRoomFactory>()),
     );
     gh.lazySingleton<_i84.TokenStorage>(
       () => _i84.TokenStorage(gh<_i558.FlutterSecureStorage>()),
@@ -137,6 +183,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i792.VoiceChatRemoteDataSource>(
       () => _i792.VoiceChatRemoteDataSource(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i759.VoiceSessionRemoteDataSource>(
+      () => _i759.VoiceSessionRemoteDataSource(gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i914.IeltsRepository>(
       () => _i553.IeltsRepositoryImpl(gh<_i634.IeltsRemoteDataSource>()),
     );
@@ -156,6 +205,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i486.ProfileRepository>(
       () => _i995.ProfileRepositoryImpl(gh<_i407.ProfileRemoteDataSource>()),
     );
+    gh.lazySingleton<_i502.VoiceSessionRepository>(
+      () => _i430.VoiceSessionRepositoryImpl(
+        gh<_i759.VoiceSessionRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i486.AuthRepository>(
       () => _i472.AuthRepositoryImpl(
         gh<_i451.AuthRemoteDataSource>(),
@@ -173,11 +227,60 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i4.LoadHomeUseCase>(
       () => _i4.LoadHomeUseCase(gh<_i979.HomeRepository>()),
     );
+    gh.lazySingleton<_i714.CheckCreditsUseCase>(
+      () => _i714.CheckCreditsUseCase(gh<_i502.VoiceSessionRepository>()),
+    );
+    gh.lazySingleton<_i819.CompleteSessionUseCase>(
+      () => _i819.CompleteSessionUseCase(gh<_i502.VoiceSessionRepository>()),
+    );
+    gh.lazySingleton<_i692.CreateSessionUseCase>(
+      () => _i692.CreateSessionUseCase(gh<_i502.VoiceSessionRepository>()),
+    );
+    gh.lazySingleton<_i811.GenerateAnswerIdeaUseCase>(
+      () => _i811.GenerateAnswerIdeaUseCase(gh<_i502.VoiceSessionRepository>()),
+    );
+    gh.lazySingleton<_i283.LoadAiContextUseCase>(
+      () => _i283.LoadAiContextUseCase(gh<_i502.VoiceSessionRepository>()),
+    );
+    gh.lazySingleton<_i327.LoadLiveKitAccessUseCase>(
+      () => _i327.LoadLiveKitAccessUseCase(gh<_i502.VoiceSessionRepository>()),
+    );
+    gh.lazySingleton<_i335.LoadSessionDetailUseCase>(
+      () => _i335.LoadSessionDetailUseCase(gh<_i502.VoiceSessionRepository>()),
+    );
+    gh.lazySingleton<_i1016.LoadSessionMessagesUseCase>(
+      () =>
+          _i1016.LoadSessionMessagesUseCase(gh<_i502.VoiceSessionRepository>()),
+    );
+    gh.lazySingleton<_i416.PatchTranscriptUseCase>(
+      () => _i416.PatchTranscriptUseCase(gh<_i502.VoiceSessionRepository>()),
+    );
+    gh.lazySingleton<_i278.SaveAiMessageUseCase>(
+      () => _i278.SaveAiMessageUseCase(gh<_i502.VoiceSessionRepository>()),
+    );
+    gh.lazySingleton<_i258.SaveUserMessageUseCase>(
+      () => _i258.SaveUserMessageUseCase(gh<_i502.VoiceSessionRepository>()),
+    );
     gh.factory<_i225.IeltsCubit>(
       () => _i225.IeltsCubit(gh<_i85.LoadIeltsHubUseCase>()),
     );
+    gh.factory<_i145.SessionLoader>(
+      () => _i145.SessionLoader(
+        gh<_i692.CreateSessionUseCase>(),
+        gh<_i335.LoadSessionDetailUseCase>(),
+        gh<_i1016.LoadSessionMessagesUseCase>(),
+        gh<_i327.LoadLiveKitAccessUseCase>(),
+      ),
+    );
     gh.factory<_i473.HomeCubit>(
       () => _i473.HomeCubit(gh<_i4.LoadHomeUseCase>()),
+    );
+    gh.factory<_i790.TranscriptRecorder>(
+      () => _i790.TranscriptRecorder(
+        gh<_i258.SaveUserMessageUseCase>(),
+        gh<_i278.SaveAiMessageUseCase>(),
+        gh<_i416.PatchTranscriptUseCase>(),
+      ),
     );
     gh.lazySingleton<_i506.LoadVoiceChatUseCase>(
       () => _i506.LoadVoiceChatUseCase(gh<_i334.VoiceChatRepository>()),
@@ -199,6 +302,19 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i784.LoadProfileUseCase>(
       () => _i784.LoadProfileUseCase(gh<_i486.ProfileRepository>()),
+    );
+    gh.factoryParam<_i667.VoiceSessionCubit, String?, int?>(
+      (sessionId, topicId) => _i667.VoiceSessionCubit(
+        gh<_i145.SessionLoader>(),
+        gh<_i476.SessionConnection>(),
+        gh<_i790.TranscriptRecorder>(),
+        gh<_i283.LoadAiContextUseCase>(),
+        gh<_i714.CheckCreditsUseCase>(),
+        gh<_i819.CompleteSessionUseCase>(),
+        gh<_i811.GenerateAnswerIdeaUseCase>(),
+        sessionId: sessionId,
+        topicId: topicId,
+      ),
     );
     gh.factory<_i121.ProfileCubit>(
       () => _i121.ProfileCubit(gh<_i784.LoadProfileUseCase>()),

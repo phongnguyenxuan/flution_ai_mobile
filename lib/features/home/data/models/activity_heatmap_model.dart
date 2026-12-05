@@ -16,6 +16,7 @@ abstract class ActivityDayModel with _$ActivityDayModel {
   const factory ActivityDayModel({
     required DateTime date,
     @Default(0) num count,
+    @Default({}) Map<String, num> breakdown,
   }) = _ActivityDayModel;
 
   factory ActivityDayModel.fromJson(Map<String, dynamic> json) =>
@@ -36,7 +37,17 @@ abstract class ActivityHeatmapModel with _$ActivityHeatmapModel {
       _$ActivityHeatmapModelFromJson(json);
 
   ActivityHeatmap toEntity() => ActivityHeatmap(
-    days: [for (final day in days) (date: day.date, count: day.count.toInt())],
+    days: [
+      for (final day in days)
+        (
+          date: day.date,
+          count: day.count.toInt(),
+          breakdown: {
+            for (final entry in day.breakdown.entries)
+              entry.key: entry.value.toInt(),
+          },
+        ),
+    ],
     activeDaysTotal: activeDaysTotal.toInt(),
     hasActivity: firstActivityDate != null,
   );

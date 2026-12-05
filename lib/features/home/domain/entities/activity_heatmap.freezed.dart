@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$ActivityHeatmap {
 
 /// Số buổi luyện từng ngày, liên tục và bắt đầu từ Chủ nhật
- List<({DateTime date, int count})> get days; int get activeDaysTotal;/// Chưa luyện lần nào thì không hiện lưới
+ List<({DateTime date, int count, Map<String, int> breakdown})> get days; int get activeDaysTotal;/// Chưa luyện lần nào thì không hiện lưới
  bool get hasActivity;
 /// Create a copy of ActivityHeatmap
 /// with the given fields replaced by the non-null parameter values.
@@ -47,7 +47,7 @@ abstract mixin class $ActivityHeatmapCopyWith<$Res>  {
   factory $ActivityHeatmapCopyWith(ActivityHeatmap value, $Res Function(ActivityHeatmap) _then) = _$ActivityHeatmapCopyWithImpl;
 @useResult
 $Res call({
- List<({DateTime date, int count})> days, int activeDaysTotal, bool hasActivity
+ List<({DateTime date, int count, Map<String, int> breakdown})> days, int activeDaysTotal, bool hasActivity
 });
 
 
@@ -67,7 +67,7 @@ class _$ActivityHeatmapCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? days = null,Object? activeDaysTotal = null,Object? hasActivity = null,}) {
   return _then(_self.copyWith(
 days: null == days ? _self.days : days // ignore: cast_nullable_to_non_nullable
-as List<({DateTime date, int count})>,activeDaysTotal: null == activeDaysTotal ? _self.activeDaysTotal : activeDaysTotal // ignore: cast_nullable_to_non_nullable
+as List<({DateTime date, int count, Map<String, int> breakdown})>,activeDaysTotal: null == activeDaysTotal ? _self.activeDaysTotal : activeDaysTotal // ignore: cast_nullable_to_non_nullable
 as int,hasActivity: null == hasActivity ? _self.hasActivity : hasActivity // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -154,7 +154,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<({DateTime date, int count})> days,  int activeDaysTotal,  bool hasActivity)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<({DateTime date, int count, Map<String, int> breakdown})> days,  int activeDaysTotal,  bool hasActivity)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ActivityHeatmap() when $default != null:
 return $default(_that.days,_that.activeDaysTotal,_that.hasActivity);case _:
@@ -175,7 +175,7 @@ return $default(_that.days,_that.activeDaysTotal,_that.hasActivity);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<({DateTime date, int count})> days,  int activeDaysTotal,  bool hasActivity)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<({DateTime date, int count, Map<String, int> breakdown})> days,  int activeDaysTotal,  bool hasActivity)  $default,) {final _that = this;
 switch (_that) {
 case _ActivityHeatmap():
 return $default(_that.days,_that.activeDaysTotal,_that.hasActivity);case _:
@@ -195,7 +195,7 @@ return $default(_that.days,_that.activeDaysTotal,_that.hasActivity);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<({DateTime date, int count})> days,  int activeDaysTotal,  bool hasActivity)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<({DateTime date, int count, Map<String, int> breakdown})> days,  int activeDaysTotal,  bool hasActivity)?  $default,) {final _that = this;
 switch (_that) {
 case _ActivityHeatmap() when $default != null:
 return $default(_that.days,_that.activeDaysTotal,_that.hasActivity);case _:
@@ -210,13 +210,13 @@ return $default(_that.days,_that.activeDaysTotal,_that.hasActivity);case _:
 
 
 class _ActivityHeatmap implements ActivityHeatmap {
-  const _ActivityHeatmap({final  List<({DateTime date, int count})> days = const [], this.activeDaysTotal = 0, this.hasActivity = false}): _days = days;
+  const _ActivityHeatmap({final  List<({DateTime date, int count, Map<String, int> breakdown})> days = const [], this.activeDaysTotal = 0, this.hasActivity = false}): _days = days;
   
 
 /// Số buổi luyện từng ngày, liên tục và bắt đầu từ Chủ nhật
- final  List<({DateTime date, int count})> _days;
+ final  List<({DateTime date, int count, Map<String, int> breakdown})> _days;
 /// Số buổi luyện từng ngày, liên tục và bắt đầu từ Chủ nhật
-@override@JsonKey() List<({DateTime date, int count})> get days {
+@override@JsonKey() List<({DateTime date, int count, Map<String, int> breakdown})> get days {
   if (_days is EqualUnmodifiableListView) return _days;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_days);
@@ -256,7 +256,7 @@ abstract mixin class _$ActivityHeatmapCopyWith<$Res> implements $ActivityHeatmap
   factory _$ActivityHeatmapCopyWith(_ActivityHeatmap value, $Res Function(_ActivityHeatmap) _then) = __$ActivityHeatmapCopyWithImpl;
 @override @useResult
 $Res call({
- List<({DateTime date, int count})> days, int activeDaysTotal, bool hasActivity
+ List<({DateTime date, int count, Map<String, int> breakdown})> days, int activeDaysTotal, bool hasActivity
 });
 
 
@@ -276,7 +276,7 @@ class __$ActivityHeatmapCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? days = null,Object? activeDaysTotal = null,Object? hasActivity = null,}) {
   return _then(_ActivityHeatmap(
 days: null == days ? _self._days : days // ignore: cast_nullable_to_non_nullable
-as List<({DateTime date, int count})>,activeDaysTotal: null == activeDaysTotal ? _self.activeDaysTotal : activeDaysTotal // ignore: cast_nullable_to_non_nullable
+as List<({DateTime date, int count, Map<String, int> breakdown})>,activeDaysTotal: null == activeDaysTotal ? _self.activeDaysTotal : activeDaysTotal // ignore: cast_nullable_to_non_nullable
 as int,hasActivity: null == hasActivity ? _self.hasActivity : hasActivity // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

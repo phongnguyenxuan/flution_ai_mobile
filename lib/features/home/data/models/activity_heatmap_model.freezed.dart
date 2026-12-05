@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ActivityDayModel {
 
- DateTime get date; num get count;
+ DateTime get date; num get count; Map<String, num> get breakdown;
 /// Create a copy of ActivityDayModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,16 +26,16 @@ $ActivityDayModelCopyWith<ActivityDayModel> get copyWith => _$ActivityDayModelCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActivityDayModel&&(identical(other.date, date) || other.date == date)&&(identical(other.count, count) || other.count == count));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActivityDayModel&&(identical(other.date, date) || other.date == date)&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other.breakdown, breakdown));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,date,count);
+int get hashCode => Object.hash(runtimeType,date,count,const DeepCollectionEquality().hash(breakdown));
 
 @override
 String toString() {
-  return 'ActivityDayModel(date: $date, count: $count)';
+  return 'ActivityDayModel(date: $date, count: $count, breakdown: $breakdown)';
 }
 
 
@@ -46,7 +46,7 @@ abstract mixin class $ActivityDayModelCopyWith<$Res>  {
   factory $ActivityDayModelCopyWith(ActivityDayModel value, $Res Function(ActivityDayModel) _then) = _$ActivityDayModelCopyWithImpl;
 @useResult
 $Res call({
- DateTime date, num count
+ DateTime date, num count, Map<String, num> breakdown
 });
 
 
@@ -63,11 +63,12 @@ class _$ActivityDayModelCopyWithImpl<$Res>
 
 /// Create a copy of ActivityDayModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? date = null,Object? count = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? date = null,Object? count = null,Object? breakdown = null,}) {
   return _then(_self.copyWith(
 date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
-as num,
+as num,breakdown: null == breakdown ? _self.breakdown : breakdown // ignore: cast_nullable_to_non_nullable
+as Map<String, num>,
   ));
 }
 
@@ -152,10 +153,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime date,  num count)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime date,  num count,  Map<String, num> breakdown)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ActivityDayModel() when $default != null:
-return $default(_that.date,_that.count);case _:
+return $default(_that.date,_that.count,_that.breakdown);case _:
   return orElse();
 
 }
@@ -173,10 +174,10 @@ return $default(_that.date,_that.count);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime date,  num count)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime date,  num count,  Map<String, num> breakdown)  $default,) {final _that = this;
 switch (_that) {
 case _ActivityDayModel():
-return $default(_that.date,_that.count);case _:
+return $default(_that.date,_that.count,_that.breakdown);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -193,10 +194,10 @@ return $default(_that.date,_that.count);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime date,  num count)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime date,  num count,  Map<String, num> breakdown)?  $default,) {final _that = this;
 switch (_that) {
 case _ActivityDayModel() when $default != null:
-return $default(_that.date,_that.count);case _:
+return $default(_that.date,_that.count,_that.breakdown);case _:
   return null;
 
 }
@@ -208,11 +209,18 @@ return $default(_that.date,_that.count);case _:
 @JsonSerializable(createToJson: false)
 
 class _ActivityDayModel extends ActivityDayModel {
-  const _ActivityDayModel({required this.date, this.count = 0}): super._();
+  const _ActivityDayModel({required this.date, this.count = 0, final  Map<String, num> breakdown = const {}}): _breakdown = breakdown,super._();
   factory _ActivityDayModel.fromJson(Map<String, dynamic> json) => _$ActivityDayModelFromJson(json);
 
 @override final  DateTime date;
 @override@JsonKey() final  num count;
+ final  Map<String, num> _breakdown;
+@override@JsonKey() Map<String, num> get breakdown {
+  if (_breakdown is EqualUnmodifiableMapView) return _breakdown;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_breakdown);
+}
+
 
 /// Create a copy of ActivityDayModel
 /// with the given fields replaced by the non-null parameter values.
@@ -224,16 +232,16 @@ _$ActivityDayModelCopyWith<_ActivityDayModel> get copyWith => __$ActivityDayMode
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActivityDayModel&&(identical(other.date, date) || other.date == date)&&(identical(other.count, count) || other.count == count));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActivityDayModel&&(identical(other.date, date) || other.date == date)&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other._breakdown, _breakdown));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,date,count);
+int get hashCode => Object.hash(runtimeType,date,count,const DeepCollectionEquality().hash(_breakdown));
 
 @override
 String toString() {
-  return 'ActivityDayModel(date: $date, count: $count)';
+  return 'ActivityDayModel(date: $date, count: $count, breakdown: $breakdown)';
 }
 
 
@@ -244,7 +252,7 @@ abstract mixin class _$ActivityDayModelCopyWith<$Res> implements $ActivityDayMod
   factory _$ActivityDayModelCopyWith(_ActivityDayModel value, $Res Function(_ActivityDayModel) _then) = __$ActivityDayModelCopyWithImpl;
 @override @useResult
 $Res call({
- DateTime date, num count
+ DateTime date, num count, Map<String, num> breakdown
 });
 
 
@@ -261,11 +269,12 @@ class __$ActivityDayModelCopyWithImpl<$Res>
 
 /// Create a copy of ActivityDayModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? date = null,Object? count = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? date = null,Object? count = null,Object? breakdown = null,}) {
   return _then(_ActivityDayModel(
 date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
-as num,
+as num,breakdown: null == breakdown ? _self._breakdown : breakdown // ignore: cast_nullable_to_non_nullable
+as Map<String, num>,
   ));
 }
 

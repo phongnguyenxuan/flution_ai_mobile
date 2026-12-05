@@ -16,7 +16,9 @@ import 'package:flution_ai/features/ielts/presentation/pages/ielts_page.dart';
 import 'package:flution_ai/features/profile/presentation/bloc/profile_cubit.dart';
 import 'package:flution_ai/features/profile/presentation/pages/profile_page.dart';
 import 'package:flution_ai/features/voice_chat/presentation/bloc/voice_chat_cubit.dart';
+import 'package:flution_ai/features/voice_chat/presentation/bloc/voice_session_cubit.dart';
 import 'package:flution_ai/features/voice_chat/presentation/pages/voice_chat_page.dart';
+import 'package:flution_ai/features/voice_chat/presentation/pages/voice_session_page.dart';
 import 'package:flution_ai/local_storage/storage/token_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,6 +29,7 @@ class AppRouter {
   static const String homePath = '/home';
   static const String ieltsPath = '/ielts';
   static const String voiceChatPath = '/voice-chat';
+  static const String voiceSessionPath = '/voice-chat/session';
   static const String coachPath = '/coach';
   static const String profilePath = '/profile';
 
@@ -53,6 +56,39 @@ class AppRouter {
                 child: BlocProvider(
                   create: (_) => locator<LoginCubit>(),
                   child: const LoginPage(),
+                ),
+              ),
+        ),
+        // Ngoài shell để cuộc nói chuyện chiếm cả màn hình
+        GoRoute(
+          path: voiceSessionPath,
+          pageBuilder:
+              (context, state) => _buildPageWithTransition(
+                key: state.pageKey,
+                child: BlocProvider(
+                  create:
+                      (_) => locator<VoiceSessionCubit>(
+                        param1: state.uri.queryParameters['id'],
+                        param2: int.tryParse(
+                          state.uri.queryParameters['topic'] ?? '',
+                        ),
+                      )..connect(),
+                  child: Builder(
+                    builder:
+                        (context) => VoiceSessionPage(
+                          // TODO: mở màn nhận xét khi có
+                          onCompleted: () {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Session ended. See your feedback on the web.',
+                                ),
+                              ),
+                            );
+                            context.pop();
+                          },
+                        ),
+                  ),
                 ),
               ),
         ),
@@ -104,7 +140,26 @@ class AppRouter {
                   builder:
                       (context, _) => BlocProvider(
                         create: (_) => locator<VoiceChatCubit>()..load(),
-                        child: const VoiceChatPage(),
+                        child: Builder(
+                          builder:
+                              (context) => VoiceChatPage(
+                                onStartSession: ({sessionId, topicId}) async {
+                                  final cubit = context.read<VoiceChatCubit>();
+                                  await context.push(
+                                    Uri(
+                                      path: voiceSessionPath,
+                                      queryParameters: {
+                                        if (sessionId != null) 'id': sessionId,
+                                        if (topicId != null)
+                                          'topic': '$topicId',
+                                      },
+                                    ).toString(),
+                                  );
+                                  // Cuộc dở và số cuộc đã đổi
+                                  if (!cubit.isClosed) await cubit.load();
+                                },
+                              ),
+                        ),
                       ),
                 ),
               ],

@@ -10,6 +10,11 @@ _ActivityDayModel _$ActivityDayModelFromJson(Map<String, dynamic> json) =>
     _ActivityDayModel(
       date: DateTime.parse(json['date'] as String),
       count: json['count'] as num? ?? 0,
+      breakdown:
+          (json['breakdown'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(k, e as num),
+          ) ??
+          const {},
     );
 
 _ActivityHeatmapModel _$ActivityHeatmapModelFromJson(

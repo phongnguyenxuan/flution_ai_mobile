@@ -163,26 +163,30 @@ void main() {
 
   test('activity', () {
     expect(activityFromResponse(body({})), const ActivityHeatmap());
-    expect(
-      activityFromResponse(
-        body({
-          'days': [
-            {'date': '2026-01-04', 'count': 2},
-            {'date': '2026-01-05'},
-          ],
-          'active_days_total': 1,
-          'first_activity_date': '2026-01-04',
-        }),
-      ),
-      ActivityHeatmap(
-        days: [
-          (date: DateTime(2026, 1, 4), count: 2),
-          (date: DateTime(2026, 1, 5), count: 0),
+    final activity = activityFromResponse(
+      body({
+        'days': [
+          {
+            'date': '2026-01-04',
+            'count': 2,
+            'breakdown': {'mock_test': 2},
+          },
+          {'date': '2026-01-05'},
         ],
-        activeDaysTotal: 1,
-        hasActivity: true,
-      ),
+        'active_days_total': 1,
+        'first_activity_date': '2026-01-04',
+      }),
     );
+    expect(activity.days.map((d) => (d.date, d.count)), [
+      (DateTime(2026, 1, 4), 2),
+      (DateTime(2026, 1, 5), 0),
+    ]);
+    expect(activity.days.map((d) => d.breakdown), [
+      {'mock_test': 2},
+      <String, int>{},
+    ]);
+    expect(activity.activeDaysTotal, 1);
+    expect(activity.hasActivity, isTrue);
   });
 
   test('recent attempts chỉ đọc 3 mục đầu', () {
